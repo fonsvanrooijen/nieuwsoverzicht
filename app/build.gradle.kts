@@ -24,8 +24,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Signeren: via Build > Generate Signed App Bundle / APK met je eigen keystore.
-            // Zet de keystore en wachtwoorden NIET in dit bestand of in Git.
+            // Voor eigen gebruik ondertekend met de debug-sleutel van deze pc
+            // (C:\Users\fonsv\.android\debug.keystore). Updates moeten met dezelfde sleutel.
+            // Voor een echte publicatie: een eigen keystore, NIET in dit bestand of in Git.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
